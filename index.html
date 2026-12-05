@@ -1,1 +1,313 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d16">
+  <meta name="description" content="PS4 LAB - PS4 Slim firmware 14.04 research dashboard">
+  <title>PS4 LAB | Firmware Research</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">P4</div>
+      <div>
+        <h2>PS4 LAB</h2>
+        <span>RESEARCH PLATFORM</span>
+      </div>
+    </div>
+
+    <div class="side-label">WORKSPACE</div>
+
+    <nav>
+      <button class="nav-item active" data-page="dashboard">
+        <span>◈</span> Dashboard
+      </button>
+      <button class="nav-item" data-page="diagnostics">
+        <span>⌘</span> WebKit Diagnostics
+      </button>
+      <button class="nav-item" data-page="database">
+        <span>▤</span> Vulnerability Database
+      </button>
+      <button class="nav-item" data-page="logs">
+        <span>▧</span> Research Logs
+      </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="status-dot"></div>
+      LOCAL RESEARCH MODE
+      <p>PS4 LAB v1.0.0</p>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <div>
+        <div class="breadcrumb">PS4 LAB / <span id="currentPage">Dashboard</span></div>
+        <h1 id="pageTitle">Firmware Dashboard</h1>
+      </div>
+      <div class="top-status">
+        <span class="status-dot"></span>
+        SYSTEM READY
+      </div>
+    </header>
+
+    <!-- DASHBOARD -->
+
+    <section class="page active" id="dashboard">
+
+      <div class="hero">
+        <div>
+          <span class="eyebrow">RESEARCH TARGET</span>
+          <h2>PlayStation 4 <span>14.04</span></h2>
+          <p>Firmware research and browser diagnostics workspace.</p>
+          <div class="hero-tags">
+            <span>PS4 SLIM</span>
+            <span>ORBIS OS</span>
+            <span>x86-64</span>
+          </div>
+        </div>
+        <div class="hero-art">
+          <div class="console-shape"></div>
+          <div class="hero-circle"></div>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <h2>System overview</h2>
+        <span>RESEARCH ENVIRONMENT</span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-icon">◈</span>
+          <p>TARGET FIRMWARE</p>
+          <h3>14.04</h3>
+          <small>Configured target</small>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-icon">⌘</span>
+          <p>BROWSER ENGINE</p>
+          <h3 id="browserEngine">Unknown</h3>
+          <small>Current browser</small>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-icon">▤</span>
+          <p>RESEARCH ENTRIES</p>
+          <h3 id="entryCount">0</h3>
+          <small>Saved records</small>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-icon">▧</span>
+          <p>RESEARCH LOGS</p>
+          <h3 id="logCount">0</h3>
+          <small>Local records</small>
+        </div>
+      </div>
+
+      <div class="content-grid">
+        <div class="panel">
+          <div class="panel-heading">
+            <h3>Research modules</h3>
+            <span class="live-label">AVAILABLE</span>
+          </div>
+
+          <button class="module-row" data-page="diagnostics">
+            <span class="module-icon">⌘</span>
+            <span><b>WebKit Diagnostics</b><small>Browser capability checks</small></span>
+            <span class="arrow">→</span>
+          </button>
+
+          <button class="module-row" data-page="database">
+            <span class="module-icon">▤</span>
+            <span><b>Vulnerability Database</b><small>Organize research references</small></span>
+            <span class="arrow">→</span>
+          </button>
+
+          <button class="module-row" data-page="logs">
+            <span class="module-icon">▧</span>
+            <span><b>Research Logs</b><small>Track development progress</small></span>
+            <span class="arrow">→</span>
+          </button>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <h3>Target configuration</h3>
+            <span class="live-label">LOCAL</span>
+          </div>
+          <div class="detail-row"><span>Console</span><b>PlayStation 4 Slim</b></div>
+          <div class="detail-row"><span>Firmware</span><b>14.04</b></div>
+          <div class="detail-row"><span>Architecture</span><b>x86-64</b></div>
+          <div class="detail-row"><span>Operating system</span><b>Orbis OS</b></div>
+          <div class="detail-row"><span>Exploit status</span><b class="warning">Unverified</b></div>
+        </div>
+      </div>
+
+      <div class="notice">
+        <b>Research disclaimer</b>
+        <p>This dashboard is a research organizer. Browser diagnostics run on the device displaying this website, not on your PS4. No jailbreak or kernel exploit is included.</p>
+      </div>
+    </section>
+
+    <!-- DIAGNOSTICS -->
+
+    <section class="page" id="diagnostics">
+      <div class="section-heading">
+        <h2>Browser diagnostics</h2>
+        <span>LOCAL BROWSER ONLY</span>
+      </div>
+
+      <div class="panel diagnostic-intro">
+        <h3>WebKit capability inspection</h3>
+        <p>Inspect browser APIs and runtime capabilities. These checks do not establish whether a PS4 firmware vulnerability exists.</p>
+        <button class="primary-btn" id="runDiagnostics">Run diagnostics →</button>
+      </div>
+
+      <div class="stats-grid diagnostic-grid">
+        <div class="stat-card">
+          <p>USER AGENT</p>
+          <h3 id="diagBrowser">Pending</h3>
+          <small>Browser identification</small>
+        </div>
+        <div class="stat-card">
+          <p>JAVASCRIPT</p>
+          <h3 id="diagJS">Pending</h3>
+          <small>Runtime availability</small>
+        </div>
+        <div class="stat-card">
+          <p>WEBASSEMBLY</p>
+          <h3 id="diagWasm">Pending</h3>
+          <small>API availability</small>
+        </div>
+        <div class="stat-card">
+          <p>LOCAL STORAGE</p>
+          <h3 id="diagStorage">Pending</h3>
+          <small>Storage availability</small>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-heading">
+          <h3>Diagnostic report</h3>
+          <span id="diagStatus">NOT RUN</span>
+        </div>
+        <div id="diagnosticReport" class="report">
+          Diagnostics have not been run yet.
+        </div>
+      </div>
+    </section>
+
+    <!-- DATABASE -->
+
+    <section class="page" id="database">
+      <div class="section-heading">
+        <h2>Vulnerability database</h2>
+        <span>RESEARCH RECORDS</span>
+      </div>
+
+      <div class="panel">
+        <div class="panel-heading">
+          <h3>Add research entry</h3>
+        </div>
+
+        <form id="entryForm">
+          <label for="entryTitle">Research title</label>
+          <input id="entryTitle" required maxlength="100" placeholder="Enter research title">
+
+          <label for="entryCategory">Category</label>
+          <select id="entryCategory">
+            <option>WebKit</option>
+            <option>Kernel</option>
+            <option>Firmware</option>
+            <option>Browser API</option>
+            <option>Documentation</option>
+            <option>Other</option>
+          </select>
+
+          <label for="entryDescription">Description</label>
+          <textarea id="entryDescription" required maxlength="2000" placeholder="Describe the research finding..."></textarea>
+
+          <label for="entryReference">Reference URL (optional)</label>
+          <input id="entryReference" type="url" placeholder="https://example.com">
+
+          <label for="entryStatus">Verification status</label>
+          <select id="entryStatus">
+            <option>Unverified</option>
+            <option>Under Review</option>
+            <option>Documented</option>
+          </select>
+
+          <button class="primary-btn" type="submit">Save research entry +</button>
+        </form>
+      </div>
+
+      <div class="panel database-panel">
+        <div class="panel-heading">
+          <h3>Saved research</h3>
+          <input class="search-input" id="searchEntries" placeholder="Search entries...">
+        </div>
+        <div id="entryList" class="entry-list">
+          No research entries yet.
+        </div>
+      </div>
+    </section>
+
+    <!-- LOGS -->
+
+    <section class="page" id="logs">
+      <div class="section-heading">
+        <h2>Research logs</h2>
+        <span>LOCAL ACTIVITY</span>
+      </div>
+
+      <div class="panel">
+        <div class="panel-heading">
+          <h3>Create research log</h3>
+        </div>
+
+        <form id="logForm">
+          <label for="logTitle">Log title</label>
+          <input id="logTitle" required maxlength="100" placeholder="Development milestone">
+
+          <label for="logContent">Log details</label>
+          <textarea id="logContent" required maxlength="3000" placeholder="What did you work on?"></textarea>
+
+          <button class="primary-btn" type="submit">Save log +</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-heading">
+          <h3>Activity history</h3>
+          <button class="secondary-btn" id="exportData">Export JSON ↓</button>
+        </div>
+        <div id="logList" class="entry-list">
+          No research logs yet.
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      PS4 LAB © 2026 · INDEPENDENT RESEARCH PROJECT
+      <span>Built for firmware 14.04 research</span>
+    </footer>
+
+  </main>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
